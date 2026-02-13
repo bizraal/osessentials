@@ -1,0 +1,5 @@
+Iranian Embassy search string task
+
+
+site:linkedin.com "embassy" "london" "iran" -Post -"my.linkedin" -"company >" -"jobs > view >" -"> pulse >"
+

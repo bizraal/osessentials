@@ -1,0 +1,33 @@
+(function() {
+    // Get the current URL
+    const url = window.location.href;
+    
+    // Extract the number after "video/" in the URL using regex
+    const match = url.match(/video\/(\d+)/);
+    
+    if (match) {
+        const videoId = match[1];
+        console.log("Video ID:", videoId);
+        
+        // Convert the video ID to a binary string (64-bit)
+        let binaryString = BigInt(videoId).toString(2).padStart(64, '0');
+        console.log("Binary (64-bit):", binaryString);
+        
+        // Extract the first 32 bits (MSB)
+        const msb32 = binaryString.slice(0, 32);
+        console.log("MSB (32 bits):", msb32);
+        
+        // Convert the 32-bit binary string to a decimal number
+        const timestampDecimal = parseInt(msb32, 2);
+        console.log("Decimal (timestamp):", timestampDecimal);
+        
+        // Convert the decimal to a UNIX timestamp in human-readable format
+        const date = new Date(timestampDecimal * 1000);
+        console.log("Human-readable date:", date.toISOString());
+        
+        // Optional: Display the date in a more readable format
+        console.log("Date:", date.toLocaleString());
+    } else {
+        console.error("No video ID found in the URL.");
+    }
+})();

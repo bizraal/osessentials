@@ -1,0 +1,1 @@
+=IF(ISNUMBER(FIND("profile.php",C2)),MID(C2,41,LEN(C2)+1-41),MID(C2,26,LEN(C2)-25))
